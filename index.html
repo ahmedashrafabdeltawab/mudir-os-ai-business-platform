@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Mudir — AI Business Operating System. Interactive product demonstration.">
+  <meta name="color-scheme" content="light dark">
+  <title>Mudir · AI Business Operating System</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233b6fd4'/><text x='16' y='23' font-size='19' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>M</text></svg>">
+  <link rel="stylesheet" href="demo/assets/tokens.css?v=1">
+  <link rel="stylesheet" href="demo/assets/dashboard.css?v=1">
+
+  <script>
+    /* Direction and theme are applied before the first paint, from the same
+       stored preference the app reads later. Doing this in a script that runs
+       after render would show a flash of the wrong theme and a visible layout
+       flip into RTL — on a slow connection neither is subtle. Mirrors D48. */
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("mudir-demo") || "{}");
+        var locale = saved.locale === "ar" ? "ar" : "en";
+        var theme = saved.theme === "dark" ? "dark"
+          : saved.theme === "light" ? "light"
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var html = document.documentElement;
+        html.setAttribute("lang", locale);
+        html.setAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+        html.setAttribute("data-theme", theme);
+      } catch (e) { /* first visit, or storage blocked — the defaults in the tag stand */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="app" id="app" data-collapsed="false" data-mobile-nav="false">
+    <div class="demo-banner" id="demo-banner" role="note"></div>
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="view" tabindex="-1" role="main" aria-label="Main content"></main>
+    </div>
+  </div>
+
+  <div id="nav-scrim" hidden></div>
+  <div id="palette-host"></div>
+
+  <noscript>
+    <div style="padding:40px;max-width:640px;margin:0 auto;font-family:system-ui">
+      <h1 style="font-size:22px">JavaScript is required</h1>
+      <p style="color:#555">This is an interactive demonstration of the Mudir dashboard. Enable JavaScript to
+      explore it, or ask us for a recorded walkthrough.</p>
+    </div>
+  </noscript>
+
+  <script src="demo/assets/i18n.js?v=1"></script>
+  <script src="demo/assets/data.js?v=1"></script>
+  <script src="demo/assets/charts.js?v=1"></script>
+  <script src="demo/assets/ui.js?v=1"></script>
+  <script src="demo/assets/views.js?v=1"></script>
+  <script src="demo/assets/views2.js?v=1"></script>
+  <script src="demo/assets/app.js?v=1"></script>
+</body>
+</html>

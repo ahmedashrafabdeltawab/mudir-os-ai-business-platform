@@ -6,6 +6,7 @@
 ![Redis](https://img.shields.io/badge/Redis%20%2B%20Celery-DC382D?logo=redis&logoColor=white)
 ![n8n](https://img.shields.io/badge/n8n-headless%20runtime-EA4B71?logo=n8n&logoColor=white)
 ![LLMs](https://img.shields.io/badge/LLMs-Claude%20·%20OpenAI%20·%20Gemini-D97757)
+![Status](https://img.shields.io/badge/status-delivered%20to%20a%20client-brightgreen)
 ![Source](https://img.shields.io/badge/source-private%20(commercial)-lightgrey)
 
 **مدير (*mudīr*, "manager")**: one AI-powered system that runs the commercial side of a company: customer support, sales, marketing, automation, company knowledge and decision-making. It was built for Egyptian SMEs and mid-market companies, in Arabic (real RTL) and English.
@@ -61,23 +62,31 @@ A company is created, connects its accounts, uploads its documents and sets its 
 | | |
 |---|---|
 | Backend code | ~45,000 lines of Python across 13 domain modules and 8 engines |
-| Automated tests | 350+ (API, security, tenancy, RBAC) |
+| Automated tests | 310 passing (244 backend: API, security, tenancy, RBAC, AI engine · 66 frontend), plus `mypy --strict` and 9 enforced import contracts |
 | Database | Alembic migrations for foundation, CRM, knowledge, AI, integrations, automation, runtime, support and marketing |
 | Platform design | 15 product modules, a workflow SDK and a library of **102 workflow templates across 11 industry packs** (clinics, restaurants, hotels, real estate, retail, e-commerce, education, agencies, law firms, manufacturing, technology), plus a 13-step zero-touch provisioning saga |
-| Deployment | Docker Compose (single VPS) and Helm-ready images, GitHub Actions CI |
+| Deployment | One-click Windows installer (Docker, built-in local AI, secrets, company + owner account), office-network HTTPS, backup/restore, offline image bundle |
+
+## Delivery: what the client actually runs
+
+- **One click to install.** `Start Mudir OS` installs and starts everything, generates secrets, creates the company and the owner account, and picks a local model that fits the machine's RAM. Re-running it is safe (idempotent).
+- **Built-in private AI.** Runs a local LLM through Ollama (for example `qwen3:8b` on a 16 GB laptop), so company documents never leave the office. Cloud providers (Claude, OpenAI, Gemini) can be switched on with the company's own keys.
+- **Grounded answers in Arabic and English.** An Arabic question about an English document gets an Arabic answer with a citation; a question the documents don't cover gets an honest "not in your documents".
+- **Office-network mode.** HTTPS on the local network with an exported certificate, only port 443 open, HSTS and a nonce-based CSP.
+- **Backup and restore**, verified end to end (row-level-security policies and grants survive a restore), plus an offline bundle that starts without internet.
 
 ## Tech stack
 
 **Backend:** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2 (async), Alembic, Celery
 **Frontend:** Next.js 15, React 19, TypeScript, Tailwind v4, shadcn/ui, Framer Motion, Recharts
 **Data:** PostgreSQL 16, pgvector, Redis 7, S3-compatible object storage
-**AI:** Anthropic Claude, OpenAI, Google Gemini (provider-agnostic router), RAG with citations
+**AI:** local LLMs via Ollama (built in), Anthropic Claude, OpenAI, Google Gemini (provider-agnostic router), RAG with citations
 **Automation:** n8n (headless, REST-driven), HMAC-signed callbacks
-**Ops:** Docker, Helm-ready images, GitHub Actions
+**Ops:** Docker Compose, one-click Windows installer, Helm-ready images
 
 ## Author
 
 **Ahmed Ashraf AbdelTawab**, AI Engineer
-[LinkedIn](https://www.linkedin.com/in/ahmed-ashraf-aa00b5304) · [GitHub](https://github.com/ahmedashrafabdeltawab)
+[Portfolio](https://ahmedashrafabdeltawab.github.io) · [LinkedIn](https://www.linkedin.com/in/ahmed-ashraf-ai) · [GitHub](https://github.com/ahmedashrafabdeltawab)
 
 © 2026 Ahmed Ashraf AbdelTawab. All rights reserved. See [LICENSE](LICENSE).
